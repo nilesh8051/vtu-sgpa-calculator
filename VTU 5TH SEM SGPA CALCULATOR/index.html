@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VTU SGPA Calculator – 4th Sem Civil (2022 Scheme)</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <i class="fas fa-university logo-icon"></i>
+                <h1>VTU SGPA Calculator – 4th Sem Civil (2022 Scheme)</h1>
+            </div>
+            <button id="theme-toggle" aria-label="Toggle dark/light mode">
+                <i class="fas fa-moon"></i>
+                <i class="fas fa-sun"></i>
+            </button>
+        </header>
+
+        <main>
+            <section class="calculator-card">
+                <h2>Calculate Your SGPA</h2>
+                <form id="sgpa-form">
+                    <div class="user-details">
+                        <div class="input-group">
+                            <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="usn"><i class="fas fa-id-card"></i> USN</label>
+                            <input type="text" id="usn" placeholder="Enter your VTU USN" required>
+                        </div>
+                    </div>
+
+                    <div class="subjects-container">
+                        <h3>Enter Your Marks</h3>
+                        <div class="table-responsive">
+                            <table class="subjects-table">
+                                <thead>
+                                    <tr>
+                                        <th>Subject Name</th>
+                                        <th>Subject Code</th>
+                                        <th>Credits</th>
+                                        <th>Marks (0-100)</th>
+                                        <th>Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Biology For Engineers</td>
+                                        <td>BBOK407</td>
+                                        <td>3</td>
+                                        <td>
+                                            <input type="number" class="marks-input" data-subject="BBOK407" data-credits="3" min="0" max="100">
+                                        </td>
+                                        <td class="grade-display" data-subject="BBOK407">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Analysis of Structures</td>
+                                        <td>BCV401</td>
+                                        <td>3</td>
+                                        <td>
+                                            <input type="number" class="marks-input" data-subject="BCV401" data-credits="3" min="0" max="100">
+                                        </td>
+                                        <td class="grade-display" data-subject="BCV401">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fluid Mechanics and Hydraulics</td>
+                                        <td>BCV402</td>
+                                        <td>4</td>
+                                        <td>
+                                            <input type="number" class="marks-input" data-subject="BCV402" data-credits="4" min="0" max="100">
+                                        </td>
+                                        <td class="grade-display" data-subject="BCV402">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Transportation Engineering</td>
+                                        <td>BCV403</td>
+                                        <td>4</td>
+                                        <td>
+                                            <input type="number" class="marks-input" data-subject="BCV403" data-credits="4" min="0" max="100">
+                                        </td>
+                                        <td class="grade-display" data-subject="BCV403">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Building Materials Testing Lab</td>
+                                        <td>BCVL404</td>
+                                        <td>1</td>
+                                        <td>
+                                            <input type="number" class="marks-input" data-subject="BCVL404" data-credits="1" min="0" max="100">
+                                        </td>
+                                        <td class="grade-display" data-subject="BCVL404">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Universal Human Values</td>
+                                        <td>BUHK408</td>
+                                        <td>1</td>
+                                        <td>
+                                            <input type="number" class="marks-input" data-subject="BUHK408" data-credits="1" min="0" max="100">
+                                        </td>
+                                        <td class="grade-display" data-subject="BUHK408">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Electronic Waste Management – Issues and Challenges</td>
+                                        <td>BCV456C</td>
+                                        <td>1</td>
+                                        <td>
+                                            <input type="number" class="marks-input" data-subject="BCV456C" data-credits="1" min="0" max="100">
+                                        </td>
+                                        <td class="grade-display" data-subject="BCV456C">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Concreting Techniques & Practices</td>
+                                        <td>BCV405C</td>
+                                        <td>3</td>
+                                        <td>
+                                            <input type="number" class="marks-input" data-subject="BCV405C" data-credits="3" min="0" max="100">
+                                        </td>
+                                        <td class="grade-display" data-subject="BCV405C">-</td>
+                                    </tr>
+                                    <tr class="optional-subject">
+                                        <td>NSS</td>
+                                        <td>BNSK459</td>
+                                        <td>0</td>
+                                        <td>
+                                            <input type="number" class="marks-input" data-subject="BNSK459" data-credits="0" min="0" max="100" disabled>
+                                        </td>
+                                        <td class="grade-display" data-subject="BNSK459">Optional</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" id="calculate-btn" class="primary-btn">Calculate SGPA</button>
+                        <button type="reset" id="reset-btn" class="secondary-btn">Reset</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="result-card" id="result-section">
+                <h2>Your SGPA Result</h2>
+                <div class="result-content">
+                    <div class="student-info">
+                        <p><strong>Name:</strong> <span id="result-name">-</span></p>
+                        <p><strong>USN:</strong> <span id="result-usn">-</span></p>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="result-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject Code</th>
+                                    <th>Marks</th>
+                                    <th>Grade</th>
+                                    <th>Grade Point</th>
+                                    <th>Credits</th>
+                                </tr>
+                            </thead>
+                            <tbody id="result-table-body">
+                                <!-- Results will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="sgpa-display">
+                        <p>Total Credits: <span id="total-credits">20</span></p>
+                        <p>SGPA: <span id="sgpa-value">-</span></p>
+                    </div>
+
+                    <div class="developer-credit">
+                        <p>DEVELOPED BY N.M GROUP & CO</p>
+                    </div>
+
+                    <button id="download-btn" class="primary-btn">
+                        <i class="fas fa-download"></i> Download Result as PDF
+                    </button>
+                </div>
+            </section>
+
+            <section class="info-card">
+                <h2>Grading System</h2>
+                <div class="table-responsive">
+                    <table class="grading-table">
+                        <thead>
+                            <tr>
+                                <th>Marks Range</th>
+                                <th>Grade</th>
+                                <th>Grade Point</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>90 - 100</td>
+                                <td>O</td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
+                                <td>80 - 89</td>
+                                <td>A+</td>
+                                <td>9</td>
+                            </tr>
+                            <tr>
+                                <td>70 - 79</td>
+                                <td>A</td>
+                                <td>8</td>
+                            </tr>
+                            <tr>
+                                <td>60 - 69</td>
+                                <td>B+</td>
+                                <td>7</td>
+                            </tr>
+                            <tr>
+                                <td>55 - 59</td>
+                                <td>B</td>
+                                <td>6</td>
+                            </tr>
+                            <tr>
+                                <td>50 - 54</td>
+                                <td>C</td>
+                                <td>5</td>
+                            </tr>
+                            <tr>
+                                <td>40 - 49</td>
+                                <td>P</td>
+                                <td>4</td>
+                            </tr>
+                            <tr>
+                                <td>0 - 39</td>
+                                <td>F</td>
+                                <td>0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="formula-info">
+                    <h3>SGPA Formula</h3>
+                    <p>SGPA = ∑ (Credit × Grade Point) / ∑ Credits</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2023 VTU SGPA Calculator | DEVELOPED BY N.M GROUP & CO | Developed for Civil Engineering Students</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
